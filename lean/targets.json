@@ -24,6 +24,30 @@
           "value": "公式用扩展斯特林数数组中的同一行系数构成有限和，给出从任意固定奇数下标出发逐次加倍所得到的排列计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The two conjecture parameters may each be zero. The initial array row has exactly the two positive-column ones. The last permutation position cannot be a strict excedance, and indices equal to the width bound are excluded.",
+        "correspondence": {
+          "conclusion": "The natural permutation count, cast into the rationals, equals the signed sum from column one through two more than the binary weight of the odd-factor parameter. Each term contains the column factorial, the column raised to the doubling exponent and the array coefficient.",
+          "correspondence": "Zero-based positions increment to the source positions, and Lean width is one less than the permutation size. Reading the bit from the source position agrees with the Lean test. The parity branches and initial clauses of the Lean array match the source scalar program.",
+          "definitions": "The sequence counts permutations with the exact strict excedance set prescribed by the padded binary index. The weight is the count of binary ones. The coefficients use the positive-column scalar recurrence of OEIS A358612.",
+          "hypotheses": "The doubling exponent and odd-factor parameter are independently nonnegative. For the resulting index the positive one-based permutation size must have enough binary places, expressed by the strict width guard.",
+          "reviewer": "site-review-AWnaw548Jvrh_a2rmrWPtnJAC1YsUbC5BbboWqF5TSg",
+          "scope": "The audit covers the entire original conjecture and its equivalent reprint. The latter reverses the equality and adds two to the integer sign exponent. The independent array edge and offset row sum have their own source and topic coordinates.",
+          "source_statement": "Mikhail Kurkov’s Conjecture 4 on line 32 of OEIS A329369 revision 239 asks for the full signed factorial-power equality. The definition on lines 5 through 7 supplies the left side."
+        },
+        "dependencies": "The original question relies on OEIS A329369 for the permutation count and OEIS A358612 for the scalar coefficients. The frozen Lean target defines both objects with Mathlib. The fixed Trureturing proof is a separate prior-solution citation.",
+        "domains": "The index, doubling exponent, odd-factor parameter and width are natural numbers. The array coefficients and displayed equality use rational arithmetic, and the sign exponent uses integer arithmetic.",
+        "evidence": {
+          "audit_sha256": "7ff7b81689a91dc57a9794cd3363dda38e2a6956a550e3eb6cd6bc9424a89d52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "61e1a59e288473b58dc3710cedd2de7c9fcdc24cb4e0e41224a39eacee0c7c7b"
+        },
+        "nonvacuity": "For any nonnegative index, selecting sufficiently many binary places makes the strict width guard true. At zero doubling exponent and zero odd-factor parameter, a permutation of size two realizes the required excedance set.",
+        "preparer": "site-publication-354cf0c0d1a1d30a840ce6246d05f656dfcd921e",
+        "reviewer": "site-review-AWnaw548Jvrh_a2rmrWPtnJAC1YsUbC5BbboWqF5TSg",
+        "source_sha256": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a",
+        "target_digest": "14cce96f1ebf720bc4c517d8802c52a361cbf275ca7504f4ef6a9cd723ba9290"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "354cf0c0d1a1d30a840ce6246d05f656dfcd921e",
         "sha256": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14cce96f1ebf720bc4c517d8802c52a361cbf275ca7504f4ef6a9cd723ba9290"
     }
   }
