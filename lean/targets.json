@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224317-48F4-KurkovA329369SignedFactorialPowerIdentity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be OEIS A329369, the strict-excedance count defined below. Let $\\operatorname{wt}(k)$ be the number of ones in the binary expansion of $k$ (OEIS A000120), and let $T(k,i)$ be the rational array OEIS A358612. Does the following identity hold for every pair of integers $m,k\\ge 0$?\n\n$$\na\\bigl(2^m(2k+1)\\bigr)=\n\\sum_{i=1}^{\\operatorname{wt}(k)+2}\ni!\\,i^m\\,T(k,i)\\,(-1)^{\\operatorname{wt}(k)-i}.\n$$",
+          "title": "Kurkov’s OEIS A329369 Conjecture 4 on strict excedance counts",
+          "value": "The formula gives the permutation counts along every sequence of doublings from a fixed odd index as a finite sum whose coefficients come from a single row of the extended Stirling array."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为 OEIS A329369，即下文定义的严格超越位置排列计数。设 $\\operatorname{wt}(k)$ 为 $k$ 的二进制展开中 $1$ 的个数（OEIS A000120），$T(k,i)$ 为 OEIS A358612 的有理数数组。对于任意非负整数 $m,k$，下列恒等式是否成立？\n\n$$\na\\bigl(2^m(2k+1)\\bigr)=\n\\sum_{i=1}^{\\operatorname{wt}(k)+2}\ni!\\,i^m\\,T(k,i)\\,(-1)^{\\operatorname{wt}(k)-i}.\n$$",
+          "title": "库尔科夫关于严格超越位置排列计数的 OEIS A329369 猜想 4",
+          "value": "公式用扩展斯特林数数组中的同一行系数构成有限和，给出从任意固定奇数下标出发逐次加倍所得到的排列计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A329369, revision 239, FORMULA, Conjecture 4, line 32 within Mikhail Kurkov’s 23 January 2023 contribution. The permutation count is specified in lines 5–7.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov proposed the identity in OEIS A329369 and restated it in A358612. Richard Ehrenborg and Einar Steingrímsson established the excedance-set recurrences used in the proof. Trureturing proved the full signed factorial-power identity in the cited Lean theorem.",
+        "revision": "354cf0c0d1a1d30a840ce6246d05f656dfcd921e",
+        "sha256": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a"
+      },
+      "state": "preparing",
+      "target_digest": "14cce96f1ebf720bc4c517d8802c52a361cbf275ca7504f4ef6a9cd723ba9290"
+    }
+  }
 }
