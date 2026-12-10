@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The digits of zero have sum zero, so the zero-parameter summation ends at column two.",
+      "clause": "binary-weight",
+      "conclusion": "The resulting natural weight sets the inclusive upper limit and supplies the weight in the signed exponent.",
+      "definitions": "Each digit in the base-two expansion is zero or one. Adding those digits counts exactly the ones.",
+      "dependencies": "OEIS A000120 identifies the weight, and Mathlib supplies the base-two digit list.",
+      "hypotheses": "The definition accepts a natural argument from the full parameter domain, including zero.",
+      "nonvacuity": "For example the binary digits of one have sum one, which is the stated counting interpretation.",
+      "quantifiers": "The statement uses binary weight for every nonnegative value of the odd-factor parameter.",
+      "scope_and_credit": "Weight is a definition used by Kurkov’s conjecture. It adds no conjectural premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target index is positive, so width zero is correctly excluded by the strict guard. Equality with the bound is also excluded.",
+      "clause": "admissible-width",
+      "conclusion": "The implication requires the count equality at each size whose binary places can hold the given index.",
+      "definitions": "Lean width counts binary places, so adding one to the width gives the size of the one-based permutation.",
+      "dependencies": "The size guard uses the binary-expansion length condition in the sequence name on line 5 of the original source.",
+      "hypotheses": "The source requires the index to be strictly less than two raised to the size minus one. This is precisely the Lean guard.",
+      "nonvacuity": "For every parameter pair a sufficiently large natural width is admissible. The parameters can both be zero with width one.",
+      "quantifiers": "The source considers every admissible positive size for the index determined by each pair of natural parameters.",
+      "scope_and_credit": "The quantified padding widths express the full sequence count used in Conjecture 4, with positional notation translated from one-based to zero-based.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final position cannot be a strict excedance. The explicit position bound excludes it even though Lean natural subtraction saturates.",
+      "clause": "exact-excedance-set",
+      "conclusion": "The biconditional prescribes the strict excedance set exactly, and the cardinality counts all permutations satisfying that biconditional.",
+      "definitions": "Incrementing a zero-based position gives the source position. If that position is the size minus the source bit parameter, then the source bit number is the width minus one minus the zero-based position.",
+      "dependencies": "The count uses the exact set defined by OEIS A329369 lines 5 through 7 and the finite permutation type supplied by Mathlib.",
+      "hypotheses": "The size guard ensures the index fits. The conjunct requiring the position to be below the width implements the source restriction on permitted excedances.",
+      "nonvacuity": "At width one and index one, the transposition on two positions realizes the prescribed first-position excedance.",
+      "quantifiers": "The equivalence is required for every position of every counted permutation of the chosen finite set.",
+      "scope_and_credit": "The formalization counts permutations themselves under Kurkov’s binary index convention, using the usual definition of a strict excedance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The extra zero column cannot enter the sum or a source recursion, since the smallest recursive column is two.",
+      "clause": "array-initial-values",
+      "conclusion": "The nested branches give column one for all rows and then distinguish column two from all later columns of the initial row.",
+      "definitions": "The scalar array is rational. The first column and the second column of the initial row are one. Later entries of that row are zero.",
+      "dependencies": "The initial cases follow the scalar PARI program of OEIS A358612. The array uses rationals, as required by the even recurrence.",
+      "hypotheses": "The source column domain is positive. Lean separately extends the array to zero in column zero.",
+      "nonvacuity": "The initial values specify a permitted coefficient at each of the first two columns of row zero.",
+      "quantifiers": "Every nonnegative row has a first column. The initial row specifies all positive columns.",
+      "scope_and_credit": "These cases encode Kurkov’s coefficient array used by Conjecture 4. They impose no extra assumption on the identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the row is one, both recursive calls use row zero, where the initial values already fix all positive columns.",
+      "clause": "array-odd-recurrence",
+      "conclusion": "The Lean branch adds the half-row preceding-column entry to the column index times the half-row same-column entry.",
+      "definitions": "Taking a natural quotient by two recovers the half row, and the even-row correction contributes zero at odd parity.",
+      "dependencies": "The odd formula is stated in OEIS A358612 and reproduced by its scalar PARI program. The recursive row strictly decreases.",
+      "hypotheses": "The column must be at least two. The source permits the half row to be zero, which gives the first positive odd row.",
+      "nonvacuity": "At row one and column two, both half-row terms are defined in the initial row.",
+      "quantifiers": "Every positive odd row is represented uniquely by twice a nonnegative half row plus one. The formula applies in each column from two onward.",
+      "scope_and_credit": "The odd branch specifies the coefficient array of the original conjecture across all positive odd rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial row is handled before parity. The smallest recursive column is two, where the divisor is one.",
+      "clause": "array-even-recurrence",
+      "conclusion": "Lean subtracts the same rational correction from the odd-branch expression when the remainder upon division by two is zero.",
+      "definitions": "The correction is the sum of the current-row and half-row preceding-column entries divided by the column index minus one.",
+      "dependencies": "The positive even recurrence is specified by OEIS A358612. Lean orders recursion by row first and then by column.",
+      "hypotheses": "An even row must be positive and a recursive column at least two. Their initial cases are handled by earlier Lean branches.",
+      "nonvacuity": "At row two and column two, column one and the smaller row already define all three recursive references.",
+      "quantifiers": "Every positive even row is twice a positive half row. The recursion applies in every column from two onward.",
+      "scope_and_credit": "The positive even branch uses the literal scalar array, including rational division, throughout the coefficient domain of the original formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two highest columns have exponents minus one and minus two. At zero odd-factor parameter the range consists of columns one and two.",
+      "clause": "signed-factorial-power-equality",
+      "conclusion": "The Lean sum includes both endpoints and multiplies the column factorial, column power, rational coefficient and signed power of minus one using integer subtraction in its exponent.",
+      "definitions": "The left side uses the count at two raised to the doubling exponent times the odd factor. The right side uses the scalar coefficient from the row of the odd-factor parameter.",
+      "dependencies": "The equality is line 32 of OEIS A329369. The equivalent A358612 printing switches sides and increases the sign exponent by two.",
+      "hypotheses": "The parameters can be zero. The only proposition guard is the strict width condition. All terms in the sum lie in positive columns.",
+      "nonvacuity": "At zero parameters and width one, the count is one and the two signed terms are minus one and two, which is a concrete admissible instance.",
+      "quantifiers": "The equality ranges over every pair of independent natural parameters and every width admissible for their index.",
+      "scope_and_credit": "This is the full conjecture proposed by Mikhail Kurkov in January 2023. The fixed Trureturing declaration later proves the equality in the same direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "61e1a59e288473b58dc3710cedd2de7c9fcdc24cb4e0e41224a39eacee0c7c7b",
+  "repository": "lean4human/L4H-20261210-224317-48F4-KurkovA329369SignedFactorialPowerIdentity",
+  "reviewer_operation": "site-review-AWnaw548Jvrh_a2rmrWPtnJAC1YsUbC5BbboWqF5TSg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question on OEIS A329369 line 32 has one equality for all nonnegative doubling exponents and odd-factor parameters. The audit accounts for the binary weight, all admissible permutation sizes, the exact strict excedance set, the coefficient initial values and both parity branches, and the rational equality with its complete signed sum. The reprint in OEIS A358612 is equivalent by symmetry of equality and the period two of the sign. The later Lean declaration proves the same proposition. The independently posed row-edge and offset-sum questions are separately identified.",
+  "source_digest": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a",
+  "target_id": "proposition"
+}
