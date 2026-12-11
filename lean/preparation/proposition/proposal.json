@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\operatorname{wt}(k)$ be the number of ones in the binary expansion of $k$ (OEIS A000120)",
+      "id": "binary-weight",
+      "lean_fragment": "def kurkovA329369Weight (n : ℕ) : ℕ := (Nat.digits 2 n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$ and every integer $M\\ge 1$ with $n<2^{M-1}$",
+      "id": "admissible-width",
+      "lean_fragment": "  ∀ m k w : ℕ, 2 ^ m * (2 * k + 1) < 2 ^ w →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "interpret $a(n)$ as the number of permutations $\\pi$ of $\\{1,\\ldots,M\\}$ whose strict excedance set is exactly\n$$\n\\{j: \\pi(j)>j\\}\n=\n\\{M-r:1\\le r<M,\\ \\lfloor n/2^{r-1}\\rfloor\\bmod 2=1\\}.\n$$\nThis interpretation uses the binary expansion padded with leading zeros.",
+      "id": "exact-excedance-set",
+      "lean_fragment": "noncomputable def kurkovA329369Count (w n : ℕ) : ℕ :=\n  Nat.card {p : Equiv.Perm (Fin (w + 1)) //\n    ∀ j : Fin (w + 1), j < p j ↔ j.val < w ∧ n.testBit (w - 1 - j.val) = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The array $T(n,i)$ has nonnegative integer row indices and positive integer column indices. Its initial values are $T(n,1)=1$ for every $n\\ge 0$, $T(0,2)=1$, and $T(0,i)=0$ for $i\\ge 3$. For $i\\ge 2$ its scalar recurrences are",
+      "id": "array-initial-values",
+      "lean_fragment": "def kurkovA329369Array (n i : ℕ) : ℚ :=\n  if i = 0 then 0 else\n  if i = 1 then 1 else\n  if n = 0 then (if i = 2 then 1 else 0) else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(2h+1,i)=i\\,T(h,i)+T(h,i-1)\\qquad(h\\ge 0),\n$$",
+      "id": "array-odd-recurrence",
+      "lean_fragment": "  (i : ℚ) * kurkovA329369Array (n / 2) i + kurkovA329369Array (n / 2) (i - 1) -\n    if n % 2 = 0 then\n      (kurkovA329369Array n (i - 1) + kurkovA329369Array (n / 2) (i - 1)) / ((i : ℚ) - 1)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT(2h,i)=i\\,T(h,i)+T(h,i-1)-\\frac{T(2h,i-1)+T(h,i-1)}{i-1}\\qquad(h\\ge 1).\n$$",
+      "id": "array-even-recurrence",
+      "lean_fragment": "  (i : ℚ) * kurkovA329369Array (n / 2) i + kurkovA329369Array (n / 2) (i - 1) -\n    if n % 2 = 0 then\n      (kurkovA329369Array n (i - 1) + kurkovA329369Array (n / 2) (i - 1)) / ((i : ℚ) - 1)\n    else 0\ntermination_by (n, i)\ndecreasing_by\n  all_goals omega",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be OEIS A329369, the strict-excedance count defined below. Let $\\operatorname{wt}(k)$ be the number of ones in the binary expansion of $k$ (OEIS A000120), and let $T(k,i)$ be the rational array OEIS A358612. Does the following identity hold for every pair of integers $m,k\\ge 0$?\n\n$$\na\\bigl(2^m(2k+1)\\bigr)=\n\\sum_{i=1}^{\\operatorname{wt}(k)+2}\ni!\\,i^m\\,T(k,i)\\,(-1)^{\\operatorname{wt}(k)-i}.\n$$",
+      "id": "signed-factorial-power-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m k w : ℕ, 2 ^ m * (2 * k + 1) < 2 ^ w →\n    (kurkovA329369Count w (2 ^ m * (2 * k + 1)) : ℚ) =\n      ∑ i ∈ Finset.Icc 1 (kurkovA329369Weight k + 2),\n        (i.factorial : ℚ) * (i : ℚ) ^ m * kurkovA329369Array k i *\n          (-1 : ℚ) ^ ((kurkovA329369Weight k : ℤ) - (i : ℤ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-354cf0c0d1a1d30a840ce6246d05f656dfcd921e",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the complete equality over the rationals for each nonnegative doubling exponent, each nonnegative odd-factor parameter and every admissible padded permutation size. It uses the prescribed permutation count, the scalar array recurrences and the integer exponent for the alternating sign.",
+      "credit": "Mikhail Kurkov proposed Conjecture 4 in OEIS A329369 on 23 January 2023. OEIS A358612 repeats the identity. Richard Ehrenborg and Einar Steingrímsson established the precursor excedance-set recurrences. Trureturing later proved the full conjecture in the cited Lean declaration.",
+      "motivation": "The conjecture asks whether permutation counts along repeated doublings of each odd index can be recovered from a single row of the extended Stirling array. It links strict excedances prescribed by binary digits to a finite weighted sum.",
+      "statement": "Let $a(n)$ be OEIS A329369, the strict-excedance count defined below. Let $\\operatorname{wt}(k)$ be the number of ones in the binary expansion of $k$ (OEIS A000120), and let $T(k,i)$ be the rational array OEIS A358612. Does the following identity hold for every pair of integers $m,k\\ge 0$?\n\n$$\na\\bigl(2^m(2k+1)\\bigr)=\n\\sum_{i=1}^{\\operatorname{wt}(k)+2}\ni!\\,i^m\\,T(k,i)\\,(-1)^{\\operatorname{wt}(k)-i}.\n$$",
+      "title": "Kurkov’s OEIS A329369 Conjecture 4 on strict excedance counts"
+    },
+    "zh": {
+      "contribution": "形式化目标在有理数域中陈述完整等式，涵盖所有非负加倍次数、所有非负奇因子参数和所有合格的补零排列尺寸。排列计数由严格超越位置的精确集合给定，数组采用原条目的逐项递推，交错符号采用整数指数。",
+      "credit": "米哈伊尔·库尔科夫于二〇二三年一月二十三日在 OEIS A329369 提出猜想四。OEIS A358612 重述了同一恒等式。理查德·埃伦博格和艾纳尔·斯泰因格里姆松给出所用的超越位置集合递推。Trureturing 后来在所引 Lean 声明中证明了完整猜想。",
+      "motivation": "猜想询问能否由扩展第二类斯特林数数组的同一行，求出从任意奇数下标反复加倍得到的排列计数。它把由二进制位指定的严格超越位置与有限带权和联系起来。",
+      "statement": "设 $a(n)$ 为 OEIS A329369，即下文定义的严格超越位置排列计数。设 $\\operatorname{wt}(k)$ 为 $k$ 的二进制展开中 $1$ 的个数（OEIS A000120），$T(k,i)$ 为 OEIS A358612 的有理数数组。对于任意非负整数 $m,k$，下列恒等式是否成立？\n\n$$\na\\bigl(2^m(2k+1)\\bigr)=\n\\sum_{i=1}^{\\operatorname{wt}(k)+2}\ni!\\,i^m\\,T(k,i)\\,(-1)^{\\operatorname{wt}(k)-i}.\n$$",
+      "title": "库尔科夫关于严格超越位置排列计数的 OEIS A329369 猜想 4"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224317-48F4-KurkovA329369SignedFactorialPowerIdentity",
+  "review_scope": {
+    "boundary_cases": "The two conjecture parameters may each be zero. The initial array row has exactly the two positive-column ones. The last permutation position cannot be a strict excedance, and indices equal to the width bound are excluded.",
+    "correspondence": {
+      "conclusion": "The natural permutation count, cast into the rationals, equals the signed sum from column one through two more than the binary weight of the odd-factor parameter. Each term contains the column factorial, the column raised to the doubling exponent and the array coefficient.",
+      "correspondence": "Zero-based positions increment to the source positions, and Lean width is one less than the permutation size. Reading the bit from the source position agrees with the Lean test. The parity branches and initial clauses of the Lean array match the source scalar program.",
+      "definitions": "The sequence counts permutations with the exact strict excedance set prescribed by the padded binary index. The weight is the count of binary ones. The coefficients use the positive-column scalar recurrence of OEIS A358612.",
+      "hypotheses": "The doubling exponent and odd-factor parameter are independently nonnegative. For the resulting index the positive one-based permutation size must have enough binary places, expressed by the strict width guard.",
+      "reviewer": "site-review-AWnaw548Jvrh_a2rmrWPtnJAC1YsUbC5BbboWqF5TSg",
+      "scope": "The audit covers the entire original conjecture and its equivalent reprint. The latter reverses the equality and adds two to the integer sign exponent. The independent array edge and offset row sum have their own source and topic coordinates.",
+      "source_statement": "Mikhail Kurkov’s Conjecture 4 on line 32 of OEIS A329369 revision 239 asks for the full signed factorial-power equality. The definition on lines 5 through 7 supplies the left side."
+    },
+    "dependencies": "The original question relies on OEIS A329369 for the permutation count and OEIS A358612 for the scalar coefficients. The frozen Lean target defines both objects with Mathlib. The fixed Trureturing proof is a separate prior-solution citation.",
+    "domains": "The index, doubling exponent, odd-factor parameter and width are natural numbers. The array coefficients and displayed equality use rational arithmetic, and the sign exponent uses integer arithmetic.",
+    "nonvacuity": "For any nonnegative index, selecting sufficiently many binary places makes the strict width guard true. At zero doubling exponent and zero odd-factor parameter, a permutation of size two realizes the required excedance set.",
+    "preparer": "site-publication-354cf0c0d1a1d30a840ce6246d05f656dfcd921e",
+    "reviewer": "site-review-AWnaw548Jvrh_a2rmrWPtnJAC1YsUbC5BbboWqF5TSg",
+    "source_sha256": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a",
+    "target_digest": "14cce96f1ebf720bc4c517d8802c52a361cbf275ca7504f4ef6a9cd723ba9290"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A329369, revision 239, FORMULA, Conjecture 4, line 32 within Mikhail Kurkov’s 23 January 2023 contribution. The permutation count is specified in lines 5–7.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov proposed the identity in OEIS A329369 and restated it in A358612. Richard Ehrenborg and Einar Steingrímsson established the excedance-set recurrences used in the proof. Trureturing proved the full signed factorial-power identity in the cited Lean theorem.",
+    "revision": "354cf0c0d1a1d30a840ce6246d05f656dfcd921e",
+    "sha256": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a"
+  },
+  "source_digest": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a",
+  "sources": {
+    "README.md": {
+      "sha256": "340a32ef7e0acaf8cfe7f90f10fb296505e8338b709f51c6c371b5a7b7021a1a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef kurkovA329369Weight (n : ℕ) : ℕ := (Nat.digits 2 n).sum\n\n/-- The scalar rational A358612 array, with an extra zero column. -/\ndef kurkovA329369Array (n i : ℕ) : ℚ :=\n  if i = 0 then 0 else\n  if i = 1 then 1 else\n  if n = 0 then (if i = 2 then 1 else 0) else\n  (i : ℚ) * kurkovA329369Array (n / 2) i + kurkovA329369Array (n / 2) (i - 1) -\n    if n % 2 = 0 then\n      (kurkovA329369Array n (i - 1) + kurkovA329369Array (n / 2) (i - 1)) / ((i : ℚ) - 1)\n    else 0\ntermination_by (n, i)\ndecreasing_by\n  all_goals omega\n\n/-- Count permutations on zero-based positions with all strict excedances prescribed. -/\nnoncomputable def kurkovA329369Count (w n : ℕ) : ℕ :=\n  Nat.card {p : Equiv.Perm (Fin (w + 1)) //\n    ∀ j : Fin (w + 1), j < p j ↔ j.val < w ∧ n.testBit (w - 1 - j.val) = true}\n\ndef wishpool_target_prop : Prop :=\n  ∀ m k w : ℕ, 2 ^ m * (2 * k + 1) < 2 ^ w →\n    (kurkovA329369Count w (2 ^ m * (2 * k + 1)) : ℚ) =\n      ∑ i ∈ Finset.Icc 1 (kurkovA329369Weight k + 2),\n        (i.factorial : ℚ) * (i : ℚ) ^ m * kurkovA329369Array k i *\n          (-1 : ℚ) ^ ((kurkovA329369Weight k : ℤ) - (i : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "14cce96f1ebf720bc4c517d8802c52a361cbf275ca7504f4ef6a9cd723ba9290"
+  },
+  "target_id": "proposition"
+}
